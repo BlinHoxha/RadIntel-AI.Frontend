@@ -195,6 +195,29 @@ describe('scoped viewer transport', () => {
     expect(peak).toBe(2);
     viewer.dispose();
   });
+  it('queues at most 32 reads behind the two in flight and fails closed beyond that', async () => {
+    const viewer = setup();
+    await viewer.loadContext();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    let started = 0;
+    server.use(
+      http.post(framePath, async () => {
+        started++;
+        await gate;
+        return new HttpResponse(pixels, {
+          headers: { 'Content-Type': 'application/octet-stream' },
+        });
+      }),
+    );
+    const accepted = Array.from({ length: 2 + 32 }, () => viewer.frame(entry.sopInstanceUid));
+    await expect.poll(() => started).toBe(2);
+    await expect(viewer.frame(entry.sopInstanceUid)).rejects.toMatchObject({ status: 429 });
+    release();
+    await Promise.all(accepted);
+    expect(started).toBe(34);
+    viewer.dispose();
+  });
   it('rejects a context change while the binary body is still arriving', async () => {
     setCredentials('synthetic-demo', () => {});
     const mock = vi.spyOn(globalThis, 'fetch').mockImplementation(

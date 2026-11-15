@@ -16,17 +16,22 @@ import type {
 export const facilityId = '10000000-0000-4000-8000-000000000001';
 // Opt-in viewer proof fixtures: CT chest and X-ray chest keep the original images; CT abdomen &
 // pelvis shows the geometry study, CT head the identity mismatch and the X-ray wrist a frame in an
-// unsupported transfer syntax.
+// unsupported transfer syntax. The M07D-1 benchmark build (VITE_VIEWER_BENCHMARK_FIXTURE=PERF100)
+// shows the 100-slice study for CT chest instead; ordinary demo builds are unchanged.
 const viewerKind = (order: Order) =>
-  order.modality !== 'CT'
-    ? order.bodyRegion === 'Left wrist'
-      ? 'TSYNTAX'
-      : 'DX'
-    : order.bodyRegion === 'Abdomen & pelvis'
-      ? 'GEO'
-      : order.bodyRegion === 'Head'
-        ? 'MISMATCH'
-        : 'CT';
+  import.meta.env.VITE_VIEWER_BENCHMARK_FIXTURE === 'PERF100' &&
+  order.modality === 'CT' &&
+  order.bodyRegion === 'Chest'
+    ? 'PERF100'
+    : order.modality !== 'CT'
+      ? order.bodyRegion === 'Left wrist'
+        ? 'TSYNTAX'
+        : 'DX'
+      : order.bodyRegion === 'Abdomen & pelvis'
+        ? 'GEO'
+        : order.bodyRegion === 'Head'
+          ? 'MISMATCH'
+          : 'CT';
 const userId = 'demo.radiologist';
 const id = (n: number) => `20000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const entity = (n: number) => ({

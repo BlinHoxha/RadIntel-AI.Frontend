@@ -7,6 +7,7 @@ const STUDY = {
   GEO: '1.2.826.0.1.3680043.10.543.630',
   MISMATCH: '1.2.826.0.1.3680043.10.543.640',
   TSYNTAX: '1.2.826.0.1.3680043.10.543.650',
+  PERF100: '1.2.826.0.1.3680043.10.543.660',
 };
 // TSYNTAX metadata is inside the proof profile, but its archive frame is labelled JPEG Baseline;
 // the backend rejects that frame, so the format problem appears only when pixels are requested.
@@ -78,6 +79,13 @@ export function fixture(kind = 'CT') {
         studyOverride: STUDY.CT,
       }),
     ];
+  else if (resolved === 'PERF100')
+    // M07D-1 benchmark: one ordered 100-slice CT series, 64x64, 2 mm apart.
+    instances = Array.from({ length: 100 }, (_, index) =>
+      instance(studyInstanceUid, studyInstanceUid + '.1', studyInstanceUid + '.1.' + (index + 1), {
+        position: ['0', '0', String(index * 2)],
+      }),
+    );
   else if (resolved === 'TSYNTAX')
     instances = [
       instance(studyInstanceUid, studyInstanceUid + '.1', studyInstanceUid + '.1.1', {
@@ -106,6 +114,8 @@ export function fixture(kind = 'CT') {
 }
 export function pixels(index = 0, kind = 'CT') {
   const size = kind === 'DX' ? 128 : 64;
+  // PERF100 slices differ from each other; other fixtures keep their original bytes.
+  const offset = kind === 'PERF100' ? index : 0;
   const bytes = new Uint8Array(size * size * 2);
   const view = new DataView(bytes.buffer);
   for (let y = 0; y < size; y++)
@@ -113,7 +123,7 @@ export function pixels(index = 0, kind = 'CT') {
       const center = Math.hypot(x - size / 2, y - size / 2) < size / 4;
       view.setUint16(
         (y * size + x) * 2,
-        (x * 33 + y * 17 + index * 256 + (center ? 1500 : 0)) % 4096,
+        (x * 33 + y * 17 + index * 256 + offset + (center ? 1500 : 0)) % 4096,
         true,
       );
     }

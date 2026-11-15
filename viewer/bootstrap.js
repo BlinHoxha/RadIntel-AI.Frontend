@@ -136,6 +136,37 @@
     selectTool('WindowLevel');
     window.cornerstone?.getRenderingEngines?.().forEach((engine) => engine.resize(true, true));
   }
+  // M07D-1 selected-image loading. OHIF enables Cornerstone's context prefetch on every stack
+  // viewport; after its first images it keeps loading until a quarter of the cache is full (the
+  // whole series here) and adds 10 images ahead per step. Here only images the viewport actually
+  // shows (and OHIF's series thumbnail) are loaded. Bounded neighbour prefetch (radius 1 and 2)
+  // was measured and not adopted: no slice-switch gain, slower first image (docs/19).
+  // A zero context window means the context prefetch never queues a request, so it never reaches
+  // its cache-fill step (which would re-enable it). It is set before OHIF enables prefetch (this
+  // capture listener runs ahead of OHIF's listener on the viewport element); the prefetch is then
+  // disabled and any queued prefetch request dropped.
+  const NO_CONTEXT_PREFETCH = {
+    maxImagesToPrefetch: 0,
+    minBefore: 0,
+    maxAfter: 0,
+    directionExtraImages: 0,
+    preserveExistingPool: false,
+  };
+  function limitPrefetch(element) {
+    if (disposed) return;
+    window.cornerstoneTools?.utilities?.stackContextPrefetch?.disable?.(element);
+    window.cornerstone?.imageLoadPoolManager?.clearRequestStack?.('prefetch');
+  }
+  document.addEventListener(
+    'CORNERSTONE_VIEWPORT_NEW_IMAGE_SET',
+    (event) => {
+      window.cornerstoneTools?.utilities?.stackContextPrefetch?.setConfiguration?.({
+        ...NO_CONTEXT_PREFETCH,
+      });
+      setTimeout(() => limitPrefetch(event.target));
+    },
+    true,
+  );
   function currentEntry() {
     const index = currentFrame();
     return index === undefined ? undefined : context?.instances[index];
@@ -208,6 +239,21 @@
       // Labels stay on the last confirmed image; the parent never infers identity.
     }
   }, 200);
+  // M07D-1 timing mark: which planned image the main viewport rendered, and when. Stays in this
+  // frame's performance timeline (no reporting or storage) and is capped.
+  document.addEventListener(
+    'CORNERSTONE_IMAGE_RENDERED',
+    (event) => {
+      if (disposed) return;
+      const viewport = stackViewports().find((item) => item.element === event.target);
+      const index = viewport ? frameIndex(viewport.getCurrentImageId?.()) : undefined;
+      if (index === undefined) return;
+      const name = 'radintel:image-rendered';
+      if (performance.getEntriesByName(name, 'mark').length >= 256) performance.clearMarks(name);
+      performance.mark(name, { detail: { index } });
+    },
+    true,
+  );
   document.addEventListener(
     'CORNERSTONE_IMAGE_RENDERED',
     (event) => {

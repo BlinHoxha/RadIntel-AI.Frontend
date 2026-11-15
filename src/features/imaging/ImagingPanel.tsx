@@ -128,7 +128,14 @@ export default function ImagingPanel({
           </>
         )}
         {viewerProofEnabled && permitted && studyId && !proofStudy && (
-          <button type="button" onClick={() => setProofStudy(studyId)}>
+          <button
+            type="button"
+            onClick={() => {
+              // M07D-1 timing mark; stays in this page's performance timeline only.
+              performance.mark('radintel:viewer-open');
+              setProofStudy(studyId);
+            }}
+          >
             Open synthetic viewer proof
           </button>
         )}

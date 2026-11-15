@@ -8,6 +8,8 @@ Recorded 30 October 2026. This is a consolidated decision index, not a new archi
 
 13 November 2026, M07C decision: viewer tools are chosen only through RadIntel controls; OHIF chrome is hidden, unapproved tools are disabled in the `default` tool group and OHIF hotkeys are blocked inside the iframe. Geometry for tests and any future product code uses the rendered image index-to-world mapping, not Cornerstone `utilities.imageToWorldCoords`, which mis-scaled the anisotropic fixture. See [docs/18](../18_M07_Viewer_Acceptance_Plan.md).
 
+15 November 2026, M07D-1 decision: the viewer requests only images it shows. OHIF's Cornerstone context prefetch is switched off in the adapter before OHIF enables it; any future prefetch must be bounded, limited to the checked instance list, pass the parent transport limits and be justified by measurements (docs/19). Performance marks stay in-page (no reporting or storage) and are capped.
+
 ## Existing decisions to preserve
 
 | Area                 | Decision / implementation boundary                                                                                                                                                                                                                                                                                      |

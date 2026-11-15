@@ -31,6 +31,12 @@ interface Measurement {
   length: number;
   unit: string;
 }
+// M07D-1 timing marks. They stay in this page's performance timeline (no reporting or storage)
+// and are capped so a long session cannot grow them without bound.
+function mark(name: string, detail?: unknown) {
+  if (performance.getEntriesByName(name, 'mark').length >= 256) performance.clearMarks(name);
+  performance.mark(name, { detail });
+}
 class NoDisplayableImages extends Error {}
 class FrameUnavailable extends Error {}
 export default function ViewerProof({
@@ -95,6 +101,7 @@ export default function ViewerProof({
       port?.postMessage({ type: 'dispose' });
       port?.close();
       portRef.current = undefined;
+      mark('radintel:viewer-disposed');
       unsubscribe();
       window.removeEventListener('message', connect);
     }
@@ -161,6 +168,7 @@ export default function ViewerProof({
           rendered = true;
           clearTimeout(timeout);
           // Start at planned slice 1 of series 1, whatever image OHIF chose to show first.
+          mark('radintel:viewer-navigate', { index: 0 });
           port?.postMessage({ type: 'navigate', index: 0 });
           setStatus('Synthetic frame rendered - not for diagnostic use.');
           frame.current?.setAttribute('data-rendered', 'true');
@@ -229,6 +237,7 @@ export default function ViewerProof({
   const navigate = (image: PlannedImage | undefined) => {
     if (!image) return;
     setNotice('');
+    mark('radintel:viewer-navigate', { index: image.displayIndex });
     portRef.current?.postMessage({ type: 'navigate', index: image.displayIndex });
   };
   return (

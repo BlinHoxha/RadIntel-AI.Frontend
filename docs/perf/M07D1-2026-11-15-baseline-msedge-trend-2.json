@@ -1,0 +1,210 @@
+{
+  "test": "open-close-trend",
+  "sequence": 2,
+  "environment": {
+    "recordedAt": "2026-11-15T18:40:34.838Z",
+    "mode": "synthetic demo mode (MSW in-browser API, parent on Vite dev server, pinned OHIF production bundle); not backend/API performance",
+    "fixture": "PERF100",
+    "browser": "msedge",
+    "browserVersion": "157.0.4341.60",
+    "os": "Windows 11 Pro 10.0.26200",
+    "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 13.9,
+    "gpu": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "powerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "onAcPower": "True",
+    "viewport": "1800x2600"
+  },
+  "baseline": {
+    "jsHeapUsedBytes": 13999768,
+    "documents": 2,
+    "frames": 2,
+    "nodes": 308,
+    "jsEventListeners": 200,
+    "viewerFrameSeparateProcess": false
+  },
+  "readings": [
+    {
+      "jsHeapUsedBytes": 14178844,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14261912,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14348572,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14502460,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14568176,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14638720,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14677840,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14758664,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14778768,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14850028,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14843036,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14856256,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14907940,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14897392,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14920380,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14962140,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14969172,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14964796,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14958084,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    },
+    {
+      "jsHeapUsedBytes": 14990020,
+      "documents": 2,
+      "frames": 2,
+      "nodes": 308,
+      "jsEventListeners": 200,
+      "viewerFrameSeparateProcess": false
+    }
+  ],
+  "verdict": {
+    "measurable": true,
+    "slopeMiBPerCycle": 0.04,
+    "plateauMiB": 0.57,
+    "ceilingMiB": 0.94,
+    "documentsBaselineVsCycle20": [2, 2],
+    "framesBaselineVsCycle20": [2, 2],
+    "pass": {
+      "a_slope": true,
+      "b_plateau": true,
+      "c_ceiling": true,
+      "d_documentsAndFrames": true
+    }
+  },
+  "notMeasurable": [
+    "native memory",
+    "decoded-image memory",
+    "GPU memory",
+    "process memory",
+    "worker heaps"
+  ]
+}

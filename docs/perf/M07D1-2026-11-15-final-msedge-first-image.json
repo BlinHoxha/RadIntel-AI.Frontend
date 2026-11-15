@@ -1,0 +1,166 @@
+{
+  "test": "first-image",
+  "environment": {
+    "recordedAt": "2026-11-15T18:49:38.769Z",
+    "mode": "synthetic demo mode (MSW in-browser API, parent on Vite dev server, pinned OHIF production bundle); not backend/API performance",
+    "fixture": "PERF100",
+    "browser": "msedge",
+    "browserVersion": "157.0.4341.60",
+    "os": "Windows 11 Pro 10.0.26200",
+    "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+    "logicalCpus": 16,
+    "totalMemoryGiB": 13.9,
+    "gpu": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "powerScheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "onAcPower": "True",
+    "viewport": "1800x2600"
+  },
+  "lazyInitialization": {
+    "viewerHostRequests": 0,
+    "viewerModuleRequests": 0
+  },
+  "cold": {
+    "firstImageMs": 2357,
+    "frameRequests": 3,
+    "threshold": "none"
+  },
+  "warm": {
+    "runs": [
+      {
+        "firstImageMs": 932,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 899,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 1065,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 869,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 983,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 934,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 873,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 950,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 978,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      },
+      {
+        "firstImageMs": 848,
+        "frameRequests": 3,
+        "peakFrameInFlight": 1,
+        "selectedImages": {
+          "requestedIndicesInOrder": [99, 0, 49],
+          "renderedIndices": [0, 99],
+          "notDisplayedIndices": [49],
+          "allowedNotDisplayedPerSeries": 1,
+          "unknownRequests": 0,
+          "pass": true
+        }
+      }
+    ],
+    "medianMs": 933,
+    "maxMs": 1065,
+    "exceeding5s": 0,
+    "targetMs": 5000,
+    "note": "No p95 is claimed from 10 runs (owner decision U2)."
+  }
+}
