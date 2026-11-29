@@ -70,9 +70,12 @@ jobs:
           token: ${{ secrets.RADINTEL_REPOSITORY_TOKEN || github.token }}
           path: AI-Framework
           persist-credentials: false
+      # SDK 10 builds (backend global.json); backend projects still target net9.0, so the API,
+      # OpenAPI tool and tests need the .NET 9 runtime.
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: RadIntel-AI/global.json
+          dotnet-version: 9.0.x
       - uses: actions/setup-node@v4
         with:
           node-version: 22

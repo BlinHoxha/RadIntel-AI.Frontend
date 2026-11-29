@@ -10,6 +10,8 @@ Recorded 30 October 2026. This is a consolidated decision index, not a new archi
 
 15 November 2026, M07D-1 decision: the viewer requests only images it shows. OHIF's Cornerstone context prefetch is switched off in the adapter before OHIF enables it; any future prefetch must be bounded, limited to the checked instance list, pass the parent transport limits and be justified by measurements (docs/19). Performance marks stay in-page (no reporting or storage) and are capped.
 
+18 November 2026, RI-SDK-001 decision: RadIntel builds with the pinned .NET 10 SDK (10.0.404) while targeting `net9.0`; the SDK pin stays exact (`latestPatch`) so hosted runners never pick a newer major SDK (see RI-CI-001).
+
 ## Existing decisions to preserve
 
 | Area                 | Decision / implementation boundary                                                                                                                                                                                                                                                                                      |
