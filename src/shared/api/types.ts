@@ -46,6 +46,7 @@ export type ReportDetail = {
   signatures: Signature[];
   addenda: Report[];
 };
+export type GroundedAnswer = Model<'GroundedAnswerResponse'>;
 export type Template = Entity &
   Pick<
     Model<'ReportTemplate'>,

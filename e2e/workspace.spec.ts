@@ -20,7 +20,7 @@ test('claim to signed report, confirmation, immutable history and no browser per
   await page.getByRole('button', { name: 'Submit for review' }).click();
   await page.getByRole('button', { name: 'Review & sign' }).click();
   await expect(page.getByRole('button', { name: 'Sign revision 1', exact: true })).toBeDisabled();
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox', { name: /I verified patient identity/ }).check();
   await page.getByRole('button', { name: 'Sign revision 1', exact: true }).click();
   await expect(
     page.getByText('Signed report · Editing is locked.', { exact: false }),
@@ -69,7 +69,7 @@ test('AI assistance stays separate until explicit acceptance', async ({ page }) 
   await page.getByRole('button', { name: 'Draft assistance', exact: true }).click();
   await page.getByLabel('Original observations').fill('Synthetic source observations');
   await page.getByLabel('Clinician-checked observations').fill('Synthetic checked observations');
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox', { name: 'I checked these observations' }).check();
   await page.getByRole('button', { name: 'Save checked input' }).click();
   await page
     .getByLabel('Published source template')
@@ -111,4 +111,21 @@ test('patient registration and new imaging order', async ({ page }) => {
   await expect(
     page.getByRole('button', { name: 'Open study: Synthetic knee Demo Workflow Patient' }),
   ).toBeVisible();
+});
+
+test('template questions answer from published templates without touching the draft', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: 'Open study: Brain Demo Sam Taylor' }).click();
+  const findings = page.getByLabel('Findings', { exact: true });
+  const draft = await findings.inputValue();
+  const panel = page.getByRole('region', { name: 'Ask about approved templates' });
+  await expect(panel.getByText(/Not clinical advice; verify before use/)).toBeVisible();
+  await expect(panel.getByRole('checkbox', { name: /Structured brain report/ })).toBeChecked();
+  await panel.getByLabel('Question').fill('Which sections does the brain report require?');
+  await panel.getByRole('button', { name: 'Ask' }).click();
+  const answer = panel.getByRole('region', { name: 'Answer' });
+  await expect(answer.getByText('Demo (simulated)')).toBeVisible();
+  await expect(answer.getByText('Structured brain report')).toBeVisible();
+  await expect(findings).toHaveValue(draft);
 });

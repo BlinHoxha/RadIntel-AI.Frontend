@@ -19,10 +19,10 @@ async function post(path: string, data: unknown) {
   expect(response.ok(), `Synthetic API command returned ${response.status()}`).toBeTruthy();
   return response.json();
 }
-async function connect(page: Page, openStudy = true) {
+async function connect(page: Page, openStudy = true, user = 'browser-owner') {
   await page.goto('/');
   await page.getByLabel('Access token', { exact: true }).fill(token!);
-  await page.getByLabel('Development user ID').fill('browser-owner');
+  await page.getByLabel('Development user ID').fill(user);
   await page.getByLabel('Organization UUID').fill(tenant);
   await page
     .getByRole('checkbox', { name: 'Simulate recent MFA for local workflow tests' })
@@ -112,7 +112,7 @@ test('real PostgreSQL API: claim, manual draft, checked proposal, review, signat
   await page
     .getByLabel('Clinician-checked observations')
     .fill('Exact checked synthetic observations');
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox', { name: 'I checked these observations' }).check();
   await page.getByRole('button', { name: 'Save checked input' }).click();
   await expect(page.getByText('Checked input saved. Prior proposals are stale.')).toBeVisible();
   await page
@@ -473,4 +473,71 @@ test('optional sections roundtrip with immutable provenance and reject legacy do
   expect(detail.versions.at(-1).provenance.actorId).toBe('browser-owner');
   expect(detail.versions.at(-1).provenance.method).toBe('Manual');
   expect(detail.versions.at(-1).provenance.proposalId).toBeNull();
+});
+
+test('template questions use the real API, show provider and sources, and stay role-scoped', async ({
+  page,
+}) => {
+  const root = `/api/v1/facilities/${facility}`;
+  const template = await post(`${root}/templates`, {
+    name: 'Synthetic CT Chest questions',
+    language: 'en',
+    modality: 'CT',
+    bodyRegion: 'Chest',
+    structure: 'Examination, Clinical indication, Findings, Impression',
+    version: 1,
+  });
+  await post(`${root}/templates/${template.id}/publish`, {
+    expectedToken: template.concurrencyToken,
+  });
+  await connect(page);
+  const panel = page.getByRole('region', { name: 'Ask about approved templates' });
+  await expect(panel.getByRole('checkbox', { name: /Synthetic CT Chest questions/ })).toBeChecked();
+  await panel.getByRole('textbox', { name: 'Question' }).fill('Which sections are required?');
+  await panel.getByRole('button', { name: 'Ask' }).click();
+  const answer = panel.getByRole('region', { name: 'Answer' });
+  await expect(answer.getByText('Local text matching (no model)')).toBeVisible();
+  await expect(answer.getByText('Answer from selected templates')).toBeVisible();
+  await expect(answer.getByText('Synthetic CT Chest questions')).toBeVisible();
+  // The API's no-evidence response (AI-Framework returns it when retrieval yields no chunks; the
+  // current template retriever always returns the selected templates, so it is simulated here).
+  await page.route('**/knowledge/answers', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        answer:
+          'I could not find sufficient evidence in the authorized documents to answer this question.',
+        grounded: false,
+        provider: 'none',
+        citations: [],
+      }),
+    }),
+  );
+  await panel.getByRole('button', { name: 'Ask' }).click();
+  await expect(answer.getByText('No supporting evidence')).toBeVisible();
+  await expect(answer.getByRole('heading', { name: 'Sources' })).toHaveCount(0);
+  await page.unroute('**/knowledge/answers');
+  // A provider failure (as a 503 from the API) shows the redacted unavailable message.
+  await page.route('**/knowledge/answers', (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: 'application/problem+json',
+      body: JSON.stringify({ title: 'Feature unavailable' }),
+    }),
+  );
+  await panel.getByRole('button', { name: 'Ask' }).click();
+  await expect(panel.getByRole('alert')).toHaveText(
+    'Local AI answer unavailable. Manual reporting is unaffected.',
+  );
+  await page.unroute('**/knowledge/answers');
+  // A technician (no Administrator or Radiologist role) does not see the panel.
+  const response = await api.put(`${root}/memberships`, {
+    data: { userId: 'browser-technician', roles: 4, active: true },
+  });
+  expect(response.ok()).toBeTruthy();
+  await page.context().clearCookies();
+  await connect(page, true, 'browser-technician');
+  await expect(page.getByRole('heading', { name: 'Imaging & study context' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Ask about approved templates' })).toHaveCount(0);
 });

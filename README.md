@@ -15,6 +15,8 @@ npm run dev
 
 Open the printed local URL and select **Explore demo workspace**. Demo mode is the default. The eight explicitly synthetic patients, worklist, revisions and demo review/sign actions live in memory; reload resets them. Demo signatures are labeled simulations and have no clinical validity. MSW intercepts `/api/v1/*`; no real PACS or AI is contacted. No patient data, tokens or query cache are written to browser storage. The MSW worker is a development/demo transport, not an offline clinical cache.
 
+To present RadIntel (demo mode plus template questions with a local Ollama model via `npm run demo:local-ai`), follow the [demo script](docs/20_Demo_Script.md).
+
 ## API mode
 
 Copy `.env.example` to `.env.local`, set `VITE_DEMO_MODE=false`, and point `RADINTEL_API_TARGET` at the backend (default `http://localhost:5300`, matching the backend launch profile). Restart Vite. In JWT mode, connect using a short-lived Bearer token issued by the configured institution identity provider. Tokens are held only in memory; explicit logout, 401 and 15-minute inactivity clear the workspace and query cache. The identity provider must issue appropriate tenant/user claims and recent MFA for signing.

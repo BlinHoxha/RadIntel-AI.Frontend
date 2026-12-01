@@ -22,6 +22,7 @@
     "test:e2e:viewer": "playwright test --config playwright.viewer.config.ts",
     "test:e2e:viewer-demo": "playwright test --config playwright.viewer-demo.config.ts",
     "test:perf:viewer": "playwright test --config playwright.viewer-perf.config.ts",
+    "demo:local-ai": "node scripts/demo-local-ai.mjs",
     "test:integration:viewer": "node scripts/run-integration.mjs --browser-only --viewer"
   },
   "dependencies": {

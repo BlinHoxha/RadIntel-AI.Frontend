@@ -12,6 +12,8 @@ Recorded 30 October 2026. This is a consolidated decision index, not a new archi
 
 18 November 2026, RI-SDK-001 decision: RadIntel builds with the pinned .NET 10 SDK (10.0.404) while targeting `net9.0`; the SDK pin stays exact (`latestPatch`) so hosted runners never pick a newer major SDK (see RI-CI-001).
 
+29 November 2026, RI-DEMO-001 decisions (owner, 18 November): template answers stay read-only and are never copied into a report; the panel sits in the study workspace next to the report; the local AI launcher uses its own disposable database and never the developer's database or SQL 003; the demo script is English now, Albanian with M11.
+
 ## Existing decisions to preserve
 
 | Area                 | Decision / implementation boundary                                                                                                                                                                                                                                                                                      |

@@ -1197,6 +1197,57 @@ dd {
 .proposal p {
   font-size: 11px;
 }
+/* RI-DEMO-001: template questions panel, styled like draft assistance. */
+.template-questions {
+  padding: 22px;
+}
+.template-questions fieldset {
+  display: grid;
+  gap: 12px;
+}
+.template-questions legend {
+  font-size: 12px;
+  font-weight: 600;
+  color: #465a61;
+  margin-bottom: 8px;
+}
+.template-questions .check-label {
+  gap: 9px;
+  font-size: 12px;
+}
+.template-questions button.primary {
+  justify-self: start;
+}
+.template-questions [aria-live] > p {
+  margin: 14px 0 0;
+}
+.template-answer {
+  margin-top: 16px;
+  background: #faf8fe;
+  border: 1px solid #e8e1f2;
+  border-radius: 8px;
+  padding: 18px;
+}
+.template-answer .actions {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.template-answer-text {
+  white-space: pre-wrap;
+  color: #4c4462;
+  margin: 0;
+}
+.template-answer h4 {
+  font-size: 12px;
+  margin: 16px 0 6px;
+}
+.template-answer ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+}
 .actions {
   display: flex;
   gap: 9px;

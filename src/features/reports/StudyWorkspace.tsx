@@ -12,6 +12,7 @@ import { Empty, ErrorBox, Loading, Modal } from '../../shared/ui';
 import { PageHeading } from '../../app/App';
 import { StatusBadge } from '../worklist/Worklist';
 import { Assistance } from '../ai/Assistance';
+import { TemplateQuestions } from '../ai/TemplateQuestions';
 import { ReportConflictReview, type ConflictSnapshot } from './ReportConflictReview';
 import { editableContent } from './content';
 import { RevisionProvenance } from './RevisionProvenance';
@@ -243,6 +244,7 @@ export function StudyWorkspace({
               </Empty>
             </section>
           )}
+          {!!(auth.roles & 9) && <TemplateQuestions order={order} />}
         </div>
       </div>
       {transition && (

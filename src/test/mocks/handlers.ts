@@ -478,6 +478,51 @@ export const handlers = [
       record('Template.PublicationChanged', template.id);
       return HttpResponse.json(template);
     }
+    if (route === 'knowledge/answers' && method === 'POST') {
+      // Mirrors the API: Administrator or Radiologist, 2-2000 characters, 1-20 published template
+      // IDs of this facility, every selected template returned ordered by word matches. The answer
+      // is a deterministic extract labelled as a demo, never a model output.
+      if (!(roles & 9)) return problem(403);
+      const question = typeof body.question === 'string' ? body.question.trim() : '';
+      // Like the API, bound the raw list (duplicates included) before removing duplicates.
+      const raw = Array.isArray(body.documentIds) ? (body.documentIds as string[]) : [];
+      if (question.length < 2 || question.length > 2000 || raw.length < 1 || raw.length > 20)
+        return problem(400);
+      const ids = [...new Set(raw)];
+      const chosen = templates.filter((t) => t.published && ids.includes(t.id));
+      if (chosen.length !== ids.length) return problem(404);
+      const words = question.split(' ').filter(Boolean);
+      const ranked = chosen
+        .map((t) => ({
+          t,
+          score: words.filter(
+            (w) =>
+              t.structure.toLowerCase().includes(w.toLowerCase()) ||
+              t.name.toLowerCase().includes(w.toLowerCase()),
+          ).length,
+        }))
+        .sort((a, b) => b.score - a.score || a.t.id.localeCompare(b.t.id))
+        .slice(0, 5)
+        .map((item) => item.t);
+      record('Knowledge.AnswerRequested', facilityId);
+      return HttpResponse.json({
+        answer:
+          'Relevant evidence from the selected templates (demo, simulated):\n' +
+          ranked
+            .slice(0, 3)
+            .map((t, index) => `[${index + 1}] ${t.structure}`)
+            .join('\n'),
+        grounded: true,
+        provider: 'demo',
+        citations: ranked.map((t) => ({
+          documentId: t.id,
+          title: t.name,
+          excerpt: t.structure.length <= 240 ? t.structure : t.structure.slice(0, 237) + '...',
+          sourceUri: null,
+          chunkNumber: t.version,
+        })),
+      });
+    }
     if (route === 'audit') {
       if (!(roles & 17)) return problem(403);
       return page(audit, url);
